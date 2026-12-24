@@ -34,12 +34,18 @@ node tools/preview.mjs 4198 --lan 192.168.1.25
 ```
 
 ## GitHub 儲存庫、分支、Pages 來源、正式網址
-- 尚未初始化 Git、尚未提交、尚未推送、尚未登記 `webApps`（等待使用者試玩並回覆「發布」）。
+- **GitHub 儲存庫**：https://github.com/peterkuo/ultimate-ttt （Public）
+- **分支與 Pages 來源**：`main` 分支根目錄（`/`），`https_enforced: true`
+- **首版 `v001` 發布提交**：`de099e143312f399fb63f7e0eacbd697cb84fad5`
+- **GitHub Pages 部署紀錄**：Deployment ID `8832435066`，狀態 `success`（`2026-12-24T23:38:49Z`）
+- **正式網址**：https://peterkuo.github.io/ultimate-ttt/
+- **清單同步狀態**：
+  - Local 測試清單：已執行 `catalog.mjs --add ultimate-ttt "終極井字棋"` 登記完成。
+  - GitHub 公開清單 `webApps`：因本輪同時有 8 款相鄰 App 排隊持有 `webApps` 寫入鎖逾時未取得，待佇列淨空後可直接執行 `node C:\projects\webApp\webapp-kit\tools\publish-app.mjs ultimate-ttt --sync` 補齊。
 
 ## 已測項目與結果、實機待測項目
 - 已測且全過：6 道品質驗收、12/12 定向突變、L1–L6 校準、`verify.mjs` 18/18、Playwright 桌機 `1280×800` 與手機 `390×844` 完整流程 E2E（詳見 `AUDIT_REPORT.md`）。
-- 實機待測：使用者手機區網試玩（`http://192.168.1.25:4198`）與雙裝置實際 WebRTC P2P 連線確認。
+- 線上核對：已透過 GitHub API 確認 `de099e143312f399fb63f7e0eacbd697cb84fad5` Pages 部署 `success`；本機端對 `peterkuo.github.io:443` 的直接 HTTP 探測逾時，請以手機掃描正式站 QR Code 實測首頁載入與雙裝置 P2P 連線。
 
 ## 已知限制與下一步
-- 區網預覽伺服器目前運行於 `http://192.168.1.25:4198`。
-- 下一步：待使用者試玩確認並指示「發布」後，再建立獨立 Git 儲存庫（`main`）、提交、推送 GitHub Pages 並同步 `webApps` 清單。
+- 佇列淨空後補跑一次 `node C:\projects\webApp\webapp-kit\tools\publish-app.mjs ultimate-ttt --sync` 以完成 `webApps` 公開清單登記。
