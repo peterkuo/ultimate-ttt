@@ -6,6 +6,10 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Ultimate Tic-Tac-Toe — a calm, offline 9×9 nested Tic-Tac-Toe game with 6-level Bitboard PVS AI, move evaluation, classic study, endgame setup, and P2P rooms.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ultimate Tic-Tac-Toe">
+  <meta property="og:description" content="Ultimate Tic-Tac-Toe — a calm, offline 9×9 nested Tic-Tac-Toe game with 6-level Bitboard PVS AI, move evaluation, classic study, endgame setup, and P2P rooms.">
+  <meta property="og:url" content="https://peterkuo.github.io/ultimate-ttt/">
   <title>Ultimate Tic-Tac-Toe</title>
   <!-- web:head -->
   <link rel="canonical" href="https://peterkuo.github.io/ultimate-ttt/">
@@ -297,6 +301,7 @@
       <button type="submit" class="icon-close" aria-label="Close">×</button>
     </form>
     <div class="menu-stack">
+      <button id="shareSystemBtn" type="button" class="primary-btn" data-text="shareSystem">Share app link</button>
       <div id="shareRoomRow" class="btn-row" hidden>
         <button id="shareRoomLinkBtn" type="button" class="primary-btn" data-text="shareRoomLink">Copy room / spectator link</button>
         <button id="shareRoomQrBtn" type="button" data-text="shareRoomQr">Room QR Code</button>
@@ -476,6 +481,14 @@
     </div>
   </dialog>
 
+  <div id="errorEscape" class="error-escape" role="alert" hidden>
+    <span id="errorEscapeText" data-text="errEscapeText">Something went wrong. Your board may still be recoverable.</span>
+    <div class="error-escape-actions">
+      <button id="errorReloadBtn" type="button" class="small-btn" data-text="errReload">Reload</button>
+      <button id="errorResetBtn" type="button" class="small-btn danger-btn" data-text="errReset">Reset settings</button>
+      <button id="errorDismissBtn" type="button" class="small-btn" aria-label="Close">×</button>
+    </div>
+  </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 </body>
 </html>

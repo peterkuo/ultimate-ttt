@@ -174,7 +174,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Share app link",
+    "shareText": "Play Ultimate Tic-Tac-Toe — calm, offline 9×9 nested Tic-Tac-Toe with AI and P2P.",
+    "errEscapeText": "Something went wrong. Your board may still be recoverable.",
+    "errReload": "Reload",
+    "errReset": "Reset settings",
+    "errResetDone": "Settings reset.",
+    "levelLabel": "Difficulty",
+    "evalStrength": "Evaluation strength"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -349,7 +357,15 @@ const messages = {
     "evalLossIn": "必敗步數",
     "helpPlay": "<strong>遊戲規則：</strong>在 3×3 大井中先讓三個小井連成一線即獲勝。你在小井內落子的相對位置，會決定對手下一手<strong>必下的目標小井</strong>；若該小井已分勝負或已滿，對手便獲得<strong>全盤自由落子權</strong>（已勝小井不可再落子）。",
     "helpTools": "<strong>評估與棋譜：</strong>開啟<strong>◎ 評估</strong>可查看推薦走法與預期勝率（單人對戰時依對手難度 Lv.1–Lv.6 換算實際預期勝率；對 Lv.6、雙人、打譜與擺殘局維持客觀最強勝率）。點擊棋譜任一步可檢視歷史或分支續下。",
-    "helpModes": "<strong>模式與分享：</strong>點擊<strong>☰ 模式</strong>可切換名局打譜、擺殘局、存／讀棋譜（支援貼上盤面碼或棋譜）及線上 4 碼 P2P 對戰（支援最多 8 人唯讀觀戰）。"
+    "helpModes": "<strong>模式與分享：</strong>點擊<strong>☰ 模式</strong>可切換名局打譜、擺殘局、存／讀棋譜（支援貼上盤面碼或棋譜）及線上 4 碼 P2P 對戰（支援最多 8 人唯讀觀戰）。",
+    "shareSystem": "分享 App 連結",
+    "shareText": "終極井字棋 — 極簡離線 9×9 嵌套井字棋，支援 6 階 AI 與 P2P 對戰。",
+    "errEscapeText": "發生未預期錯誤，您可以嘗試重新載入或重設設定。",
+    "errReload": "重新載入",
+    "errReset": "重設設定",
+    "errResetDone": "已重設設定。",
+    "levelLabel": "難度",
+    "evalStrength": "評估強度"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -524,7 +540,15 @@ const messages = {
     "evalLossIn": "必败步数",
     "helpPlay": "<strong>游戏规则：</strong>在 3×3 大井中先让三个小井连成一线即获胜。你在小井内落子的相对位置，会决定对手下一步<strong>必下的目标小井</strong>；若该小井已分胜负或已满，对手便获得<strong>全盘自由落子权</strong>（已胜小井不可再落子）。",
     "helpTools": "<strong>评估与棋谱：</strong>开启<strong>◎ 评估</strong>可查看推荐走法与预期胜率（单人对战时依对手难度 Lv.1–Lv.6 换算实际预期胜率；对 Lv.6、双人、打谱与摆残局维持客观最强胜率）。点击棋谱任一步可检视历史或分支续下。",
-    "helpModes": "<strong>模式与分享：</strong>点击<strong>☰ 模式</strong>可切换名局打谱、摆残局、存／读棋谱（支持粘贴盘面码或棋谱）及在线 4 码 P2P 对战（支持最多 8 人只读观战）。"
+    "helpModes": "<strong>模式与分享：</strong>点击<strong>☰ 模式</strong>可切换名局打谱、摆残局、存／读棋谱（支持粘贴盘面码或棋谱）及在线 4 码 P2P 对战（支持最多 8 人只读观战）。",
+    "shareSystem": "分享 App 链接",
+    "shareText": "终极井字棋 — 极简离线 9×9 嵌套井字棋，支持 6 阶 AI 与 P2P 对战。",
+    "errEscapeText": "发生未预期错误，您可以尝试重新加载或重置设置。",
+    "errReload": "重新加载",
+    "errReset": "重置设置",
+    "errResetDone": "已重置设置。",
+    "levelLabel": "难度",
+    "evalStrength": "评估强度"
   },
   "ja": {
     "name": "日本語",
@@ -699,7 +723,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "アプリリンクを共有",
+    "shareText": "アルティメット三目並べ — オフライン対応の9×9入れ子三目並べ（AI・P2P対応）。",
+    "errEscapeText": "予期しないエラーが発生しました。再読み込みか設定リセットをお試しください。",
+    "errReload": "再読み込み",
+    "errReset": "設定をリセット",
+    "errResetDone": "設定をリセットしました。",
+    "levelLabel": "難易度",
+    "evalStrength": "評価強度"
   },
   "ko": {
     "name": "한국어",
@@ -874,7 +906,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "앱 링크 공유",
+    "shareText": "얼티밋 틱택토 — AI 및 P2P 대전을 지원하는 오프라인 9×9 중첩 틱택토.",
+    "errEscapeText": "예기치 않은 오류가 발생했습니다. 새로고침하거나 설정을 초기화해 보세요.",
+    "errReload": "새로고침",
+    "errReset": "설정 초기화",
+    "errResetDone": "설정이 초기화되었습니다.",
+    "levelLabel": "난이도",
+    "evalStrength": "평가 강도"
   },
   "es": {
     "name": "Español",
@@ -1049,7 +1089,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Compartir enlace de la app",
+    "shareText": "Tres en raya definitivo — juego 9×9 sin conexión con IA y P2P.",
+    "errEscapeText": "Algo salió mal. Puedes recargar o restablecer los ajustes.",
+    "errReload": "Recargar",
+    "errReset": "Restablecer ajustes",
+    "errResetDone": "Ajustes restablecidos.",
+    "levelLabel": "Dificultad",
+    "evalStrength": "Intensidad de evaluación"
   },
   "pt": {
     "name": "Português",
@@ -1224,7 +1272,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Compartilhar link do app",
+    "shareText": "Jogo da Velha Definitivo — jogo 9×9 offline com IA e P2P.",
+    "errEscapeText": "Algo deu errado. Você pode recarregar ou redefinir as configurações.",
+    "errReload": "Recarregar",
+    "errReset": "Redefinir configurações",
+    "errResetDone": "Configurações redefinidas.",
+    "levelLabel": "Dificuldade",
+    "evalStrength": "Força de avaliação"
   },
   "fr": {
     "name": "Français",
@@ -1399,7 +1455,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Partager le lien de l’app",
+    "shareText": "Morpion ultime — jeu 9×9 hors ligne avec IA et P2P.",
+    "errEscapeText": "Une erreur est survenue. Rechargez la page ou réinitialisez les réglages.",
+    "errReload": "Recharger",
+    "errReset": "Réinitialiser",
+    "errResetDone": "Réglages réinitialisés.",
+    "levelLabel": "Difficulté",
+    "evalStrength": "Force d’évaluation"
   },
   "de": {
     "name": "Deutsch",
@@ -1574,7 +1638,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "App-Link teilen",
+    "shareText": "Ultimatives Tic-Tac-Toe — ruhiges Offline-9×9-Spiel mit KI und P2P.",
+    "errEscapeText": "Ein Fehler ist aufgetreten. Lade neu oder setze die Einstellungen zurück.",
+    "errReload": "Neu laden",
+    "errReset": "Zurücksetzen",
+    "errResetDone": "Einstellungen zurückgesetzt.",
+    "levelLabel": "Schwierigkeit",
+    "evalStrength": "Bewertungsstärke"
   },
   "it": {
     "name": "Italiano",
@@ -1749,7 +1821,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Condividi link dell’app",
+    "shareText": "Tris definitivo — gioco 9×9 offline con IA e P2P.",
+    "errEscapeText": "Si è verificato un errore. Puoi ricaricare o ripristinare le impostazioni.",
+    "errReload": "Ricarica",
+    "errReset": "Ripristina impostazioni",
+    "errResetDone": "Impostazioni ripristinate.",
+    "levelLabel": "Difficoltà",
+    "evalStrength": "Forza di valutazione"
   },
   "ru": {
     "name": "Русский",
@@ -1924,7 +2004,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Поделиться ссылкой",
+    "shareText": "Ультимативные крестики-нолики — офлайн-игра 9×9 с ИИ и P2P.",
+    "errEscapeText": "Произошла ошибка. Попробуйте перезагрузить страницу или сбросить настройки.",
+    "errReload": "Перезагрузить",
+    "errReset": "Сбросить настройки",
+    "errResetDone": "Настройки сброшены.",
+    "levelLabel": "Сложность",
+    "evalStrength": "Глубина оценки"
   },
   "tr": {
     "name": "Türkçe",
@@ -2099,7 +2187,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Uygulama bağlantısını paylaş",
+    "shareText": "Üst Düzey XOX — yapay zekâ ve P2P destekli çevrimdışı 9×9 oyun.",
+    "errEscapeText": "Bir hata oluştu. Yeniden yükleyebilir veya ayarları sıfırlayabilirsiniz.",
+    "errReload": "Yeniden yükle",
+    "errReset": "Ayarları sıfırla",
+    "errResetDone": "Ayarlar sıfırlandı.",
+    "levelLabel": "Zorluk",
+    "evalStrength": "Değerlendirme gücü"
   },
   "ar": {
     "name": "العربية",
@@ -2274,7 +2370,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "مشاركة رابط التطبيق",
+    "shareText": "إكس أو المتقدمة — لعبة 9×9 دون اتصال مع ذكاء اصطناعي ولعب P2P.",
+    "errEscapeText": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة ضبط الإعدادات.",
+    "errReload": "إعادة التحميل",
+    "errReset": "إعادة ضبط الإعدادات",
+    "errResetDone": "تمت إعادة ضبط الإعدادات.",
+    "levelLabel": "مستوى الصعوبة",
+    "evalStrength": "قوة التقييم"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2449,7 +2553,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "ऐप लिंक साझा करें",
+    "shareText": "अल्टीमेट टिक-टैक-टो — AI और P2P के साथ ऑफ़लाइन 9×9 गेम।",
+    "errEscapeText": "कुछ गलत हुआ। आप पुनः लोड कर सकते हैं या सेटिंग्स रीसेट कर सकते हैं।",
+    "errReload": "पुनः लोड करें",
+    "errReset": "सेटिंग्स रीसेट करें",
+    "errResetDone": "सेटिंग्स रीसेट हो गईं।",
+    "levelLabel": "कठिनाई",
+    "evalStrength": "मूल्यांकन शक्ति"
   },
   "bn": {
     "name": "বাংলা",
@@ -2624,7 +2736,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "অ্যাপ লিঙ্ক শেয়ার করুন",
+    "shareText": "আলটিমেট টিক-ট্যাক-টো — AI ও P2P সহ অফলাইন 9×9 গেম।",
+    "errEscapeText": "একটি ত্রুটি ঘটেছে। রিলোড করুন বা সেটিংস রিসেট করুন।",
+    "errReload": "রিলোড",
+    "errReset": "সেটিংস রিসেট",
+    "errResetDone": "সেটিংস রিসেট হয়েছে।",
+    "levelLabel": "কঠিনতা",
+    "evalStrength": "মূল্যায়ন শক্তি"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2799,7 +2919,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Bagikan tautan aplikasi",
+    "shareText": "Ultimate Tic-Tac-Toe — gim 9×9 luring dengan AI dan P2P.",
+    "errEscapeText": "Terjadi kesalahan. Anda dapat memuat ulang atau mengatur ulang setelan.",
+    "errReload": "Muat ulang",
+    "errReset": "Reset setelan",
+    "errResetDone": "Setelan diatur ulang.",
+    "levelLabel": "Tingkat kesulitan",
+    "evalStrength": "Kekuatan evaluasi"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2974,7 +3102,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "Chia sẻ liên kết ứng dụng",
+    "shareText": "Cờ caro tối thượng — trò chơi 9×9 ngoại tuyến với AI và P2P.",
+    "errEscapeText": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt.",
+    "errReload": "Tải lại",
+    "errReset": "Đặt lại cài đặt",
+    "errResetDone": "Đã đặt lại cài đặt.",
+    "levelLabel": "Độ khó",
+    "evalStrength": "Cường độ đánh giá"
   },
   "th": {
     "name": "ไทย",
@@ -3149,7 +3285,15 @@ const messages = {
     "evalLossIn": "Forced loss in",
     "helpPlay": "<strong>How to play:</strong> Win 3 small boards in a row on the 3×3 macro grid. Your move inside a small board sends your opponent to the matching small board on the macro grid. If that target board is already won or full, your opponent gains <strong>Free Choice</strong> on any open board.",
     "helpTools": "<strong>Tools &amp; Evaluation:</strong> Tap <strong>Evaluate</strong> to inspect top moves and expected win rate (adjusted for AI level in solo mode; objective best play in Lv.6, 2-player, Study &amp; Setup). Click any move in the scrollable log to review or branch.",
-    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators."
+    "helpModes": "<strong>Modes &amp; Sharing:</strong> Open <strong>Modes</strong> for Classic Study, Endgame Setup, Save/Load Notation (paste FEN or moves), or Online P2P rooms with QR invite and up to 8 read-only spectators.",
+    "shareSystem": "แชร์ลิงก์แอป",
+    "shareText": "อัลติเมท ทิกแทกโท — เกม 9×9 ออฟไลน์พร้อม AI และ P2P",
+    "errEscapeText": "เกิดข้อผิดพลาด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าได้",
+    "errReload": "โหลดใหม่",
+    "errReset": "รีเซ็ตการตั้งค่า",
+    "errResetDone": "รีเซ็ตการตั้งค่าแล้ว",
+    "levelLabel": "ระดับความยาก",
+    "evalStrength": "ความแรงในการประเมิน"
   }
 };
 

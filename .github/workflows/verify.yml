@@ -1,0 +1,24 @@
+name: Verify Web App
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Static & offline verification
+        run: node --test tools/verify.mjs
+      - name: 6-gate audit (differential, invariants, AI tactics, P2P guard)
+        run: node tools/audit-ultimate-ttt.mjs
+      - name: Targeted mutation tests (12/12)
+        run: node tools/audit-mutation.mjs
+      - name: L1-L6 monotonicity calibration (20 games/pair)
+        run: node tools/calibrate-levels.mjs --games 20

@@ -12,6 +12,9 @@
 
   const STORAGE_KEY = 'uttt_v1_state';
   const PREFS_KEY = 'uttt_v1_prefs';
+  const SCHEMA_VERSION = 1;
+  const VALID_EVAL_PROFILES = ['fast', 'deep', 'ultra'];
+  const CANONICAL_URL = 'https://peterkuo.github.io/ultimate-ttt/';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   // State
@@ -50,6 +53,7 @@
   // PvP state
   let pvpSession = null;
   let pvpGuard = PvP.createProtocolGuard('m1');
+  let pvpOutSeq = 0;
   let pvpRole = null; // 'host' | 'guest' | 'spectator'
   let pvpMySide = E.X;
   let pvpRoomCode = '';
@@ -124,6 +128,7 @@
     studyExitBtn: $('studyExitBtn'),
     studyStatus: $('studyStatus'),
     helpDialog: $('helpDialog'),
+    close: $('close'),
     soundToggle: $('soundToggle'),
     newGameDialog: $('newGameDialog'),
     optSideX: $('optSideX'),
@@ -137,6 +142,7 @@
     endgameBtn: $('endgameBtn'),
     notationBtn: $('notationBtn'),
     shareDialog: $('shareDialog'),
+    shareSystemBtn: $('shareSystemBtn'),
     shareRoomRow: $('shareRoomRow'),
     shareRoomLinkBtn: $('shareRoomLinkBtn'),
     shareRoomQrBtn: $('shareRoomQrBtn'),
@@ -196,6 +202,11 @@
     pvpActiveResignBtn: $('pvpActiveResignBtn'),
     pvpLeaveBtn: $('pvpLeaveBtn'),
     pvpActiveStatus: $('pvpActiveStatus'),
+    errorEscape: $('errorEscape'),
+    errorEscapeText: $('errorEscapeText'),
+    errorReloadBtn: $('errorReloadBtn'),
+    errorResetBtn: $('errorResetBtn'),
+    errorDismissBtn: $('errorDismissBtn'),
     appToast: $('appToast')
   };
 
@@ -204,24 +215,30 @@
   }
 
   let toastTimer = null;
+  let toastHideTimer = null;
   function showToast(msg) {
     if (!el.appToast) return;
     el.appToast.textContent = msg;
+    if (toastTimer) clearTimeout(toastTimer);
+    if (toastHideTimer) clearTimeout(toastHideTimer);
     try {
       if (typeof el.appToast.showPopover === 'function') el.appToast.showPopover();
       else el.appToast.hidden = false;
     } catch {
       el.appToast.hidden = false;
     }
-    if (toastTimer) clearTimeout(toastTimer);
+    el.appToast.classList.add('is-visible');
     toastTimer = setTimeout(() => {
-      try {
-        if (typeof el.appToast.hidePopover === 'function') el.appToast.hidePopover();
-        else el.appToast.hidden = true;
-      } catch {
-        el.appToast.hidden = true;
-      }
-    }, 2200);
+      el.appToast.classList.remove('is-visible');
+      toastHideTimer = setTimeout(() => {
+        try {
+          if (typeof el.appToast.hidePopover === 'function') el.appToast.hidePopover();
+          else el.appToast.hidden = true;
+        } catch {
+          el.appToast.hidden = true;
+        }
+      }, 200);
+    }, 1800);
   }
 
   let audioCtx = null;
@@ -261,12 +278,21 @@
     const urlLang = new URLSearchParams(location.search).get('lang');
     let savedPref = 'auto';
     try {
-      const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-      if (p.lang) savedPref = p.lang;
-      if (Number.isInteger(p.aiLevel)) aiLevel = Math.max(1, Math.min(6, p.aiLevel));
-      if (typeof p.soundOn === 'boolean') soundOn = p.soundOn;
-      if (p.evalProfile) evalProfile = p.evalProfile;
-    } catch {}
+      const rawPrefs = localStorage.getItem(PREFS_KEY);
+      if (rawPrefs) {
+        const p = JSON.parse(rawPrefs);
+        if (p && typeof p === 'object' && !Array.isArray(p)) {
+          if (typeof p.lang === 'string' && (p.lang === 'auto' || messages[p.lang])) savedPref = p.lang;
+          if (Number.isInteger(p.aiLevel)) aiLevel = Math.max(1, Math.min(6, p.aiLevel));
+          if (typeof p.soundOn === 'boolean') soundOn = p.soundOn;
+          if (typeof p.evalProfile === 'string' && VALID_EVAL_PROFILES.includes(p.evalProfile)) evalProfile = p.evalProfile;
+        } else {
+          localStorage.removeItem(PREFS_KEY);
+        }
+      }
+    } catch {
+      try { localStorage.removeItem(PREFS_KEY); } catch {}
+    }
 
     const chosen = (urlLang && messages[urlLang]) ? urlLang : savedPref;
     el.language.value = chosen;
@@ -304,6 +330,17 @@
     el.soundToggle.checked = soundOn;
     el.studySearch.placeholder = t('studySearchPlaceholder');
 
+    // Localized accessible labels for icon/select controls
+    el.levelSelect.setAttribute('aria-label', t('levelLabel'));
+    el.language.setAttribute('aria-label', t('language'));
+    el.evalProfileSelect.setAttribute('aria-label', t('evalStrength'));
+    el.quickShareBtn.setAttribute('aria-label', t('shareTitle'));
+    el.quickShareBtn.setAttribute('title', t('shareTitle'));
+    el.help.setAttribute('aria-label', t('help'));
+    el.help.setAttribute('title', t('help'));
+    if (el.close) el.close.setAttribute('aria-label', t('close'));
+    if (el.errorDismissBtn) el.errorDismissBtn.setAttribute('aria-label', t('close'));
+
     populateSetupTargets();
     renderAll();
   }
@@ -311,6 +348,7 @@
   function savePrefs() {
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
+        schemaVersion: SCHEMA_VERSION,
         lang: el.language.value,
         aiLevel,
         soundOn,
@@ -324,6 +362,7 @@
     if (mode === 'online' || mode === 'spectator' || mode === 'study' || mode === 'setup') return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        schemaVersion: SCHEMA_VERSION,
         mode,
         humanSide,
         initialFen,
@@ -339,21 +378,41 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return false;
       const d = JSON.parse(raw);
-      if (!d || !Array.isArray(d.moveHistory)) return false;
-      const start = d.initialFen ? E.fromFen(d.initialFen) : E.createInitialState(E.X);
-      if (!start) return false;
+      if (!d || typeof d !== 'object' || !Array.isArray(d.moveHistory)) {
+        localStorage.removeItem(STORAGE_KEY);
+        return false;
+      }
+      if (d.schemaVersion !== undefined && d.schemaVersion !== SCHEMA_VERSION) {
+        return false;
+      }
+      if (!d.moveHistory.every(m => Number.isInteger(m) && m >= 0 && m < 81)) {
+        localStorage.removeItem(STORAGE_KEY);
+        return false;
+      }
+      const start = d.initialFen ? E.fromFen(String(d.initialFen)) : E.createInitialState(E.X);
+      if (!start) {
+        localStorage.removeItem(STORAGE_KEY);
+        return false;
+      }
       const replayed = E.replayMoves(d.moveHistory, start);
-      if (!replayed) return false;
+      if (!replayed) {
+        localStorage.removeItem(STORAGE_KEY);
+        return false;
+      }
       initialState = start;
-      initialFen = d.initialFen || null;
+      initialFen = d.initialFen ? String(d.initialFen) : null;
       moveHistory = d.moveHistory.slice();
-      viewPly = Math.max(0, Math.min(moveHistory.length, Number(d.viewPly ?? moveHistory.length)));
+      const rawPly = Number(d.viewPly);
+      viewPly = Number.isFinite(rawPly)
+        ? Math.max(0, Math.min(moveHistory.length, Math.trunc(rawPly)))
+        : moveHistory.length;
       humanSide = d.humanSide === E.O ? E.O : E.X;
       mode = d.mode === 'local' ? 'local' : 'solo';
-      pvpLocalAssist = d.pvpLocalAssist || 'off';
+      pvpLocalAssist = typeof d.pvpLocalAssist === 'string' ? d.pvpLocalAssist : 'off';
       recomputeCurrentState();
       return true;
     } catch {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
       return false;
     }
   }
@@ -438,10 +497,10 @@
         rx: 8, fill, stroke, 'stroke-width': strokeW
       }));
 
-      // Sub-board coordinate label (subtle)
+      // Sub-board coordinate label (WCAG AA contrast)
       const label = svgEl('text', {
         x: bx + 5, y: by + 13,
-        fill: isActive ? '#38574a' : '#8d8578',
+        fill: isActive ? '#38574a' : '#5a5348',
         'font-size': 10, 'font-weight': 700, 'pointer-events': 'none'
       });
       label.textContent = E.MACRO_NAMES[b];
@@ -474,20 +533,31 @@
         if (isLast) {
           svg.appendChild(svgEl('rect', {
             x: cx + 2, y: cy + 2, width: cellSize - 4, height: cellSize - 4,
-            rx: 5, fill: '#f6e2a8', opacity: 0.85
+            rx: 5, fill: '#f6e2a8', stroke: '#c7a44b', 'stroke-width': 1.2, opacity: 0.9
           }));
         }
 
         // Clickable target rect
         const playable = mode === 'setup' || (isActive && cellVal === E.EMPTY);
         const hit = svgEl('rect', {
-          x: cx, y: cy, width: cellSize, height: cellSize,
+          x: cx + 1, y: cy + 1, width: cellSize - 2, height: cellSize - 2,
+          rx: 5,
           fill: 'transparent',
+          class: playable ? 'cell-playable' : '',
           style: playable ? 'cursor:pointer' : 'cursor:default'
         });
         hit.dataset.move = String(move);
         if (playable) {
+          hit.setAttribute('role', 'button');
+          hit.setAttribute('tabindex', '0');
+          hit.setAttribute('aria-label', E.moveToNotation(move));
           hit.addEventListener('click', () => handleCellClick(move));
+          hit.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              handleCellClick(move);
+            }
+          });
         }
         svg.appendChild(hit);
 
@@ -513,10 +583,10 @@
           }));
         } else if (evalMap.has(move) && isActive) {
           const ev = evalMap.get(move);
-          const badgeFill = ev.rank === 1 ? '#38574a' : '#6c655a';
+          const badgeFill = ev.rank === 1 ? '#38574a' : '#524c42';
           svg.appendChild(svgEl('circle', {
             cx: midX, cy: midY, r: cellSize * 0.28,
-            fill: badgeFill, opacity: ev.rank === 1 ? 0.9 : 0.65, 'pointer-events': 'none'
+            fill: badgeFill, opacity: ev.rank === 1 ? 0.92 : 0.78, 'pointer-events': 'none'
           }));
           const txt = svgEl('text', {
             x: midX, y: midY + 4, 'text-anchor': 'middle',
@@ -549,7 +619,7 @@
         } else {
           const eq = svgEl('text', {
             x: mx, y: my + 16, 'text-anchor': 'middle',
-            fill: '#7d7567', 'font-size': 48, 'font-weight': 700, 'pointer-events': 'none'
+            fill: '#595247', 'font-size': 48, 'font-weight': 700, 'pointer-events': 'none'
           });
           eq.textContent = '=';
           svg.appendChild(eq);
@@ -770,8 +840,8 @@
     playClickSound(next.finished);
 
     if (mode === 'online' && isLocalAction && pvpSession) {
-      const seq = moveHistory.length;
-      const pkt = { type: 'move', matchId: pvpGuard.getMatchId(), seq, move, from: pvpRole };
+      pvpOutSeq += 1;
+      const pkt = { type: 'move', matchId: pvpGuard.getMatchId(), seq: pvpOutSeq, move, from: pvpRole };
       pvpSession.send(pkt);
       if (pvpRole === 'host') {
         pvpSession.broadcastSpectators({ type: 'state', fen: E.toFen(currentState), moves: moveHistory, rules: pvpRules });
@@ -922,15 +992,31 @@
   }
 
   // Sharing & QR
+  function getCleanAppUrl() {
+    if (location.origin === 'null' || location.protocol === 'file:') return CANONICAL_URL;
+    return location.origin + location.pathname;
+  }
+
   function buildShareUrl(kind = 'pos') {
-    const base = location.origin === 'null' || location.protocol === 'file:'
-      ? 'https://peterkuo.github.io/ultimate-ttt/'
-      : location.origin + location.pathname;
+    const base = getCleanAppUrl();
     if (kind === 'room' && pvpRoomCode) {
       return `${base}?room=${encodeURIComponent(pvpRoomCode)}`;
     }
     const fen = E.toFen(getActiveState());
     return `${base}#fen=${encodeURIComponent(fen)}`;
+  }
+
+  async function shareCleanApp() {
+    const url = getCleanAppUrl();
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: t('appTitle'), text: t('shareText'), url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(url);
   }
 
   function renderQrInto(container, text) {
@@ -945,16 +1031,32 @@
 
   async function copyText(str) {
     try {
-      await navigator.clipboard.writeText(str);
-      showToast(t('shareCopied'));
-      return true;
-    } catch {
-      el.shareFallbackRow.hidden = false;
-      el.shareFallbackInput.value = str;
-      el.shareFallbackInput.select();
-      showToast(t('shareCopyFail'));
-      return false;
-    }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(str);
+        showToast(t('shareCopied'));
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand && document.execCommand('copy');
+      ta.remove();
+      if (ok) {
+        showToast(t('shareCopied'));
+        return true;
+      }
+    } catch {}
+    el.shareFallbackRow.hidden = false;
+    el.shareFallbackInput.value = str;
+    if (el.shareDialog.open) el.shareFallbackInput.select();
+    showToast(t('shareCopyFail'));
+    return false;
   }
 
   function openQrModal(url) {
@@ -984,6 +1086,7 @@
     pvpEndedReason = null;
     pvpPendingRequest = null;
     pvpGuard.reset('m1');
+    pvpOutSeq = 0;
 
     if (role === 'host') {
       pvpRules = PvP.normalizeRules({ undo: pvpCreateUndo, assist: el.pvpAssistSelect.value });
@@ -1058,11 +1161,13 @@
       pvpMySide = pkt.hostSide === E.X ? E.O : E.X;
       pvpRules = PvP.normalizeRules(pkt.rules);
       pvpGuard.reset(pkt.matchId || 'm1');
+      pvpOutSeq = 0;
       renderAll();
       return;
     }
 
-    const v = pvpGuard.validateIncoming(pkt);
+    const expectedRole = (pvpRole === 'host' || pvpRole === 'guest') ? (pvpRole === 'host' ? 'guest' : 'host') : null;
+    const v = pvpGuard.validateIncoming(pkt, expectedRole);
     if (!v.ok) return;
 
     if (pkt.type === 'move') {
@@ -1101,6 +1206,7 @@
       pvpEndedReason = null;
       const nextId = 'm' + (Date.now() % 100000);
       pvpGuard.reset(nextId);
+      pvpOutSeq = 0;
       initialState = E.createInitialState(E.X);
       moveHistory = [];
       viewPly = 0;
@@ -1135,12 +1241,69 @@
 
     el.help.addEventListener('click', () => el.helpDialog.showModal());
 
+    // Global keyboard shortcuts (? opens help; Esc closes dialogs natively)
+    document.addEventListener('keydown', ev => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
+      const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable);
+      if (ev.key === '?' && !typing) {
+        if (!document.querySelector('dialog[open]')) {
+          ev.preventDefault();
+          el.helpDialog.showModal();
+        }
+      } else if (ev.key === 'Escape') {
+        const openDlg = document.querySelector('dialog[open]');
+        if (openDlg) openDlg.close();
+      }
+    });
+
+    // Global error escape hatch controls
+    if (el.errorReloadBtn) {
+      el.errorReloadBtn.addEventListener('click', () => {
+        if (location.protocol !== 'file:') {
+          location.replace(location.href);
+        } else {
+          el.errorEscape.hidden = true;
+          renderAll();
+        }
+      });
+    }
+    if (el.errorResetBtn) {
+      el.errorResetBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(PREFS_KEY); } catch {}
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        aiLevel = 4;
+        evalProfile = 'fast';
+        soundOn = true;
+        evalOn = false;
+        leavePvpSession(false);
+        mode = 'solo';
+        initialState = E.createInitialState(E.X);
+        initialFen = null;
+        moveHistory = [];
+        viewPly = 0;
+        recomputeCurrentState();
+        el.language.value = 'auto';
+        applyLanguage('auto');
+        el.errorEscape.hidden = true;
+        showToast(t('errResetDone'));
+      });
+    }
+    if (el.errorDismissBtn) {
+      el.errorDismissBtn.addEventListener('click', () => {
+        el.errorEscape.hidden = true;
+      });
+    }
+
     // Independent Share Dialog
     el.quickShareBtn.addEventListener('click', () => {
       el.shareRoomRow.hidden = !(mode === 'online' || mode === 'spectator');
       el.shareFallbackRow.hidden = true;
       el.shareDialog.showModal();
     });
+    if (el.shareSystemBtn) {
+      el.shareSystemBtn.addEventListener('click', () => shareCleanApp());
+    }
     el.sharePosLinkBtn.addEventListener('click', () => copyText(buildShareUrl('pos')));
     el.sharePosQrBtn.addEventListener('click', () => { el.shareDialog.close(); openQrModal(buildShareUrl('pos')); });
     el.shareRoomLinkBtn.addEventListener('click', () => copyText(buildShareUrl('room')));
@@ -1534,6 +1697,20 @@
     }
     return false;
   }
+
+  // Global error escape hatch (does not affect normal screen)
+  function showErrorEscape() {
+    if (el.errorEscape) el.errorEscape.hidden = false;
+  }
+  const prevOnError = window.onerror;
+  window.onerror = function (msg, src, line, col, err) {
+    showErrorEscape();
+    if (typeof prevOnError === 'function') return prevOnError.call(this, msg, src, line, col, err);
+    return false;
+  };
+  window.addEventListener('unhandledrejection', () => {
+    showErrorEscape();
+  });
 
   // Boot
   if (typeof RELEASE !== 'undefined') {
