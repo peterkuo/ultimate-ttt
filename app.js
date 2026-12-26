@@ -49,11 +49,13 @@
   // Setup mode state
   let setupState = E.createInitialState(E.X);
   let setupTool = 'x'; // 'x' | 'o' | 'erase'
+  let setupClearBackup = null;
 
   // PvP state
   let pvpSession = null;
   let pvpGuard = PvP.createProtocolGuard('m1');
   let pvpOutSeq = 0;
+  let pvpConnecting = false;
   let pvpRole = null; // 'host' | 'guest' | 'spectator'
   let pvpMySide = E.X;
   let pvpRoomCode = '';
@@ -82,6 +84,7 @@
     statusText: $('statusText'),
     targetHint: $('targetHint'),
     statusMeta: $('statusMeta'),
+    cancelConnectBtn: $('cancelConnectBtn'),
     resumeAiBtn: $('resumeAiBtn'),
     backToStudyBtn: $('backToStudyBtn'),
     pvpConsentBanner: $('pvpConsentBanner'),
@@ -659,13 +662,19 @@
       setup: ['modeSetup', 'is-setup']
     };
     const [bKey, bCls] = badgeMap[mode] || ['modeSolo', ''];
-    el.modeBadge.textContent = t(bKey);
-    el.modeBadge.className = 'mode-badge' + (bCls ? ' ' + bCls : '');
+    if (mode === 'solo') {
+      const sideLabel = humanSide === E.X ? 'X' : 'O';
+      el.modeBadge.textContent = `${t(bKey)} · ${sideLabel}`;
+      el.modeBadge.className = 'mode-badge ' + (humanSide === E.X ? 'is-side-x' : 'is-side-o');
+    } else {
+      el.modeBadge.textContent = t(bKey);
+      el.modeBadge.className = 'mode-badge' + (bCls ? ' ' + bCls : '');
+    }
 
-    el.levelSelect.hidden = (mode !== 'solo');
-    el.pvpRoomBadge.hidden = !(mode === 'online' || mode === 'spectator');
+    el.levelSelect.hidden = (mode !== 'solo' || pvpConnecting);
+    el.pvpRoomBadge.hidden = !(mode === 'online' || mode === 'spectator' || (pvpConnecting && pvpRoomCode));
     el.pvpRulesBtn.hidden = (mode !== 'online');
-    if (mode === 'online' || mode === 'spectator') {
+    if (mode === 'online' || mode === 'spectator' || (pvpConnecting && pvpRoomCode)) {
       const specSuffix = pvpSpecCount > 0 ? ` · ${t('pvpSpecCount')} ${pvpSpecCount}` : '';
       el.pvpRoomBadge.textContent = `#${pvpRoomCode}${specSuffix}`;
     }
@@ -676,6 +685,7 @@
     el.studyBar.hidden = (mode !== 'study');
     el.moveLog.hidden = (mode === 'setup' || mode === 'study');
     el.backToStudyBtn.hidden = !studyReturnSnapshot || mode === 'study';
+    if (el.cancelConnectBtn) el.cancelConnectBtn.hidden = !(pvpConnecting && pvpRole === 'guest');
 
     // Status text & target sub-board hint
     if (mode === 'setup') {
@@ -683,6 +693,9 @@
       el.targetHint.textContent = st.activeBoard >= 0
         ? `${t('targetForced')}: ${E.MACRO_NAMES[st.activeBoard]}`
         : t('targetFree');
+    } else if (pvpConnecting && pvpRole === 'guest') {
+      el.statusText.textContent = `${t('pvpJoining')} #${pvpRoomCode}`;
+      el.targetHint.textContent = '';
     } else if (pvpEndedReason === 'resign_me') {
       el.statusText.textContent = t('pvpYouResigned');
       el.targetHint.textContent = '';
@@ -712,9 +725,13 @@
       ? `${studyPly}/${studyGame ? studyGame.validMoves.length : 0}`
       : `#${viewPly}/${moveHistory.length}`;
 
-    // Resume AI button when inspecting history or AI's turn paused
-    const showResume = (mode === 'solo' && !st.finished && !aiThinking && st.turn !== humanSide && viewPly < moveHistory.length);
+    // Resume AI button when AI's turn is paused (including history inspection or imported O-to-move)
+    const showResume = (mode === 'solo' && !pvpConnecting && !st.finished && !aiThinking && st.turn !== humanSide);
     el.resumeAiBtn.hidden = !showResume;
+
+    // Highlight New Game button as primary CTA when game finishes
+    const isGameOver = Boolean(st.finished || pvpEndedReason);
+    el.newGameQuickBtn.classList.toggle('primary-btn', isGameOver && mode !== 'online' && mode !== 'spectator');
 
     // Action buttons state
     const allowUndo = mode === 'online' ? (pvpRules.undo === 'consent' && viewPly > 0 && !pvpEndedReason) : (viewPly > 0 && mode !== 'spectator');
@@ -801,6 +818,7 @@
         setupState.xBoards[b] &= ~(1 << c);
         setupState.oBoards[b] &= ~(1 << c);
       }
+      setupClearBackup = null;
       E.recomputeMacros(setupState);
       renderAll();
       return;
@@ -819,7 +837,7 @@
       return;
     }
 
-    if (mode === 'spectator' || pvpEndedReason) return;
+    if (pvpConnecting || mode === 'spectator' || pvpEndedReason) return;
     if (mode === 'solo' && currentState.turn !== humanSide) return;
     if (mode === 'online' && currentState.turn !== pvpMySide) return;
 
@@ -896,6 +914,7 @@
     stopStudyPlayback();
     mode = 'setup';
     setupState = E.cloneState(fromState || currentState);
+    setupClearBackup = null;
     renderAll();
   }
 
@@ -905,6 +924,7 @@
     el.setupToolErase.setAttribute('aria-pressed', String(setupTool === 'erase'));
     el.setupTurnBtn.textContent = setupState.turn === E.X ? t('turnX') : t('turnO');
     el.setupTargetSelect.value = String(setupState.activeBoard);
+    el.setupClearBtn.textContent = setupClearBackup ? `↶ ${t('undo')}` : t('setupClear');
   }
 
   // Study Mode
@@ -1065,8 +1085,15 @@
   }
 
   // Online P2P Flow
+  function nextDeterministicMatchId() {
+    const cur = String(pvpGuard.getMatchId() || 'm1');
+    const num = Number(cur.replace(/\D/g, '')) || 1;
+    return 'm' + (num + 1);
+  }
+
   function leavePvpSession(switchToSolo = true) {
     if (pvpSession) { pvpSession.close(); pvpSession = null; }
+    pvpConnecting = false;
     pvpRole = null;
     pvpRoomCode = '';
     pvpEndedReason = null;
@@ -1083,6 +1110,7 @@
     leavePvpSession(false);
     pvpRole = role;
     pvpRoomCode = PvP.sanitizeRoomCode(code);
+    pvpConnecting = (role === 'guest');
     pvpEndedReason = null;
     pvpPendingRequest = null;
     pvpGuard.reset('m1');
@@ -1096,15 +1124,18 @@
       renderQrInto(el.pvpQrBox, buildShareUrl('room'));
       el.pvpLobbyStatus.textContent = t('pvpWaiting');
     } else {
-      el.pvpLobbyStatus.textContent = t('pvpWaiting');
+      el.pvpLobbyStatus.textContent = `${t('pvpJoining')} #${pvpRoomCode}`;
+      renderAll();
     }
 
     const fn = role === 'host' ? PvP.createRoom : PvP.joinRoom;
     pvpSession = fn('ultimate-ttt', pvpRoomCode, {
       onStatus: (st, detail) => {
-        if (st === 'waiting') {
-          el.pvpLobbyStatus.textContent = t('pvpWaiting');
+        if (st === 'waiting' || st === 'connecting' || st === 'signaling') {
+          el.pvpLobbyStatus.textContent = role === 'guest' ? `${t('pvpJoining')} #${pvpRoomCode}` : t('pvpWaiting');
+          if (role === 'guest') renderStatus();
         } else if (st === 'connected') {
+          pvpConnecting = false;
           mode = 'online';
           initialState = E.createInitialState(E.X);
           initialFen = null;
@@ -1123,10 +1154,17 @@
           showToast(t('pvpConnected'));
           renderAll();
         } else if (st === 'disconnected') {
+          pvpConnecting = false;
           if (!pvpEndedReason) pvpEndedReason = 'disconnect';
           renderAll();
         } else if (st === 'error') {
+          const wasConnecting = pvpConnecting;
+          pvpConnecting = false;
           el.pvpLobbyStatus.textContent = String(detail || 'Error');
+          if (wasConnecting) {
+            showToast(String(detail || 'Error'));
+            renderAll();
+          }
         }
       },
       onSpectator: (specPeerId, count) => {
@@ -1204,13 +1242,24 @@
       pvpRules = PvP.normalizeRules(payload);
     } else if (reqType === 'req_rematch') {
       pvpEndedReason = null;
-      const nextId = 'm' + (Date.now() % 100000);
+      const nextId = (payload && typeof payload.nextMatchId === 'string' && payload.nextMatchId)
+        ? payload.nextMatchId
+        : nextDeterministicMatchId();
       pvpGuard.reset(nextId);
       pvpOutSeq = 0;
       initialState = E.createInitialState(E.X);
       moveHistory = [];
       viewPly = 0;
       recomputeCurrentState();
+    }
+    if (mode === 'online' && pvpRole === 'host' && pvpSession &&
+        (reqType === 'req_undo' || reqType === 'req_rematch' || reqType === 'req_rules')) {
+      pvpSession.broadcastSpectators({
+        type: 'state',
+        fen: E.toFen(currentState),
+        moves: moveHistory,
+        rules: pvpRules
+      });
     }
     renderAll();
   }
@@ -1339,6 +1388,10 @@
       evalOn = !evalOn;
       renderAll();
     });
+
+    if (el.cancelConnectBtn) {
+      el.cancelConnectBtn.addEventListener('click', () => leavePvpSession(true));
+    }
 
     el.resumeAiBtn.addEventListener('click', () => {
       if (mode === 'solo' && !currentState.finished && currentState.turn !== humanSide) {
@@ -1470,6 +1523,7 @@
         moveHistory = parsed.moves.slice();
         viewPly = moveHistory.length;
         recomputeCurrentState();
+        humanSide = currentState.turn;
         saveGameState();
         renderAll();
       }
@@ -1493,7 +1547,17 @@
       renderAll();
     });
     el.setupClearBtn.addEventListener('click', () => {
+      if (setupClearBackup) {
+        setupState = E.cloneState(setupClearBackup);
+        setupClearBackup = null;
+        renderAll();
+        return;
+      }
+      const hasAnyPiece = setupState.xBoards.some(v => v !== 0) || setupState.oBoards.some(v => v !== 0);
+      if (!hasAnyPiece) return;
+      setupClearBackup = E.cloneState(setupState);
       setupState = E.createInitialState(E.X);
+      showToast(t('setupCleared'));
       renderAll();
     });
     el.setupShareBtn.addEventListener('click', () => openQrModal(buildShareUrl('pos')));
@@ -1638,7 +1702,11 @@
     });
     el.pvpActiveRematchBtn.addEventListener('click', () => {
       if (!pvpSession) return;
-      pvpSession.send({ type: 'req_rematch', matchId: pvpGuard.getMatchId() });
+      pvpSession.send({
+        type: 'req_rematch',
+        matchId: pvpGuard.getMatchId(),
+        payload: { nextMatchId: nextDeterministicMatchId() }
+      });
       el.pvpActiveStatus.textContent = t('pvpPendingSent');
     });
     el.pvpActiveResignBtn.addEventListener('click', () => {
@@ -1691,6 +1759,7 @@
           moveHistory = [];
           viewPly = 0;
           recomputeCurrentState();
+          humanSide = currentState.turn;
           return true;
         }
       }

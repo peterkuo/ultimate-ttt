@@ -235,11 +235,12 @@ function runGate2() {
 // GATE 3: AI Tactical Regression & opponentLevel Win-Rate Model
 // =========================================================================
 function runGate3() {
-  // 1. Classics library 100% legal
+  // 1. Classics library 100% legal (including full un-truncated move sequences)
   const games = Classics.getVerifiedGames(E);
   assert.ok(games.length >= 8, 'Need at least 8 curated study games');
   for (const g of games) {
     assert.ok(g.validMoves.length >= 1, `Study game ${g.id} has no valid moves`);
+    assert.equal(g.validMoves.length, g.moves.length, `Study game ${g.id} had illegal truncated move(s)`);
   }
 
   // 2. Immediate macro win & block at L3-L6
@@ -312,7 +313,18 @@ function runGate5() {
   assert.equal(PvP.canUseAssist({ assist: 'o' }, E.O), true);
   assert.equal(PvP.canUseAssist({ assist: 'o' }, E.X), false);
 
-  console.log('[Gate 5 PASS] P2P Fault Injection (duplicate, out-of-order, stale matchId, illegal move, spoofing, assist rules)');
+  // Deterministic rematch matchId sync across host & guest
+  const hostGuard = PvP.createProtocolGuard('m1');
+  const guestGuard = PvP.createProtocolGuard('m1');
+  const nextId = 'm' + ((Number(hostGuard.getMatchId().replace(/\D/g, '')) || 1) + 1);
+  hostGuard.reset(nextId);
+  guestGuard.reset(nextId);
+  assert.equal(hostGuard.getMatchId(), 'm2');
+  assert.equal(guestGuard.getMatchId(), 'm2');
+  assert.equal(guestGuard.validateIncoming({ type: 'move', matchId: 'm2', seq: 1, move: 40, from: 'host' }, 'host').ok, true);
+  assert.equal(guestGuard.validateIncoming({ type: 'move', matchId: 'm1', seq: 1, move: 40, from: 'host' }, 'host').ok, false);
+
+  console.log('[Gate 5 PASS] P2P Fault Injection (duplicate, out-of-order, stale matchId, rematch sync, illegal move, spoofing, assist rules)');
 }
 
 runGate1();

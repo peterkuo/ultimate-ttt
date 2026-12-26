@@ -90,6 +90,8 @@ body {
 .mode-badge.is-setup { background: #f5e6cc; color: #7c4a0a; }
 .mode-badge.is-study { background: #e1efe7; color: #21523b; }
 .mode-badge.is-pvp { background: #e4ebf5; color: #244a75; }
+.mode-badge.is-side-x { background: #f7e4e3; color: #8c1f1c; }
+.mode-badge.is-side-o { background: #e2edf6; color: #1b466a; }
 
 .version-line {
   display: inline-flex;
@@ -151,8 +153,8 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink
 .danger-btn { background: #f3d7d6; color: #8c1f1c; font-weight: 600; }
 
 #language {
-  min-width: 106px;
-  max-width: 148px;
+  min-width: 130px;
+  max-width: 190px;
   white-space: nowrap;
 }
 #levelSelect {
@@ -327,13 +329,11 @@ button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink
   gap: 6px;
 }
 
-.move-slot, .eval-slot, .end-slot {
+.move-slot, .util-slot {
   display: grid;
   gap: 6px;
 }
-.move-slot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.eval-slot { grid-template-columns: minmax(0, 1fr) auto; }
-.end-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.move-slot, .util-slot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .move-log {
   background: var(--surface);
@@ -569,10 +569,12 @@ footer a { color: var(--accent); }
 #pastVersions a:active { opacity: 0.72; }
 
 @media (max-width: 520px) {
-  #language { min-width: 0; max-width: 118px; font-size: 0.88rem; padding: 6px 8px; }
-  #levelSelect { min-width: 0; max-width: 132px; font-size: 0.88rem; padding: 6px 8px; }
+  .title-group { gap: 5px; }
+  .title-group strong { font-size: 1rem; }
+  .version-line { font-size: 0.72rem; }
+  #levelSelect { min-width: 0; max-width: 128px; font-size: 0.86rem; padding: 6px 8px; }
   .topbar { gap: 6px; }
-  .top-controls { width: 100%; justify-content: flex-end; flex-wrap: nowrap; }
+  .top-controls { flex-shrink: 0; flex-wrap: nowrap; gap: 5px; }
   .move-log { max-height: 120px; }
 }
 

@@ -182,7 +182,9 @@ const messages = {
     "errReset": "Reset settings",
     "errResetDone": "Settings reset.",
     "levelLabel": "Difficulty",
-    "evalStrength": "Evaluation strength"
+    "evalStrength": "Evaluation strength",
+    "pvpJoining": "Joining room",
+    "setupCleared": "Board cleared — tap Undo to restore"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -365,7 +367,9 @@ const messages = {
     "errReset": "重設設定",
     "errResetDone": "已重設設定。",
     "levelLabel": "難度",
-    "evalStrength": "評估強度"
+    "evalStrength": "評估強度",
+    "pvpJoining": "正在加入房間",
+    "setupCleared": "已清空棋盤，再點一次可還原"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -548,7 +552,9 @@ const messages = {
     "errReset": "重置设置",
     "errResetDone": "已重置设置。",
     "levelLabel": "难度",
-    "evalStrength": "评估强度"
+    "evalStrength": "评估强度",
+    "pvpJoining": "正在加入房间",
+    "setupCleared": "已清空棋盘，再点一次可还原"
   },
   "ja": {
     "name": "日本語",
@@ -731,7 +737,9 @@ const messages = {
     "errReset": "設定をリセット",
     "errResetDone": "設定をリセットしました。",
     "levelLabel": "難易度",
-    "evalStrength": "評価強度"
+    "evalStrength": "評価強度",
+    "pvpJoining": "ルームに接続中",
+    "setupCleared": "盤面をクリアしました（元に戻すで復元）"
   },
   "ko": {
     "name": "한국어",
@@ -914,7 +922,9 @@ const messages = {
     "errReset": "설정 초기화",
     "errResetDone": "설정이 초기화되었습니다.",
     "levelLabel": "난이도",
-    "evalStrength": "평가 강도"
+    "evalStrength": "평가 강도",
+    "pvpJoining": "방에 참가하는 중",
+    "setupCleared": "보드를 비웠습니다 — 실행 취소로 복구"
   },
   "es": {
     "name": "Español",
@@ -1097,7 +1107,9 @@ const messages = {
     "errReset": "Restablecer ajustes",
     "errResetDone": "Ajustes restablecidos.",
     "levelLabel": "Dificultad",
-    "evalStrength": "Intensidad de evaluación"
+    "evalStrength": "Intensidad de evaluación",
+    "pvpJoining": "Uniéndose a la sala",
+    "setupCleared": "Tablero borrado — pulsa Deshacer para restaurar"
   },
   "pt": {
     "name": "Português",
@@ -1280,7 +1292,9 @@ const messages = {
     "errReset": "Redefinir configurações",
     "errResetDone": "Configurações redefinidas.",
     "levelLabel": "Dificuldade",
-    "evalStrength": "Força de avaliação"
+    "evalStrength": "Força de avaliação",
+    "pvpJoining": "Entrando na sala",
+    "setupCleared": "Tabuleiro limpo — toque em Desfazer para restaurar"
   },
   "fr": {
     "name": "Français",
@@ -1463,7 +1477,9 @@ const messages = {
     "errReset": "Réinitialiser",
     "errResetDone": "Réglages réinitialisés.",
     "levelLabel": "Difficulté",
-    "evalStrength": "Force d’évaluation"
+    "evalStrength": "Force d’évaluation",
+    "pvpJoining": "Connexion à la salle",
+    "setupCleared": "Plateau effacé — Annuler pour restaurer"
   },
   "de": {
     "name": "Deutsch",
@@ -1646,7 +1662,9 @@ const messages = {
     "errReset": "Zurücksetzen",
     "errResetDone": "Einstellungen zurückgesetzt.",
     "levelLabel": "Schwierigkeit",
-    "evalStrength": "Bewertungsstärke"
+    "evalStrength": "Bewertungsstärke",
+    "pvpJoining": "Trete Raum bei",
+    "setupCleared": "Brett geleert — Rückgängig zum Wiederherstellen"
   },
   "it": {
     "name": "Italiano",
@@ -1829,7 +1847,9 @@ const messages = {
     "errReset": "Ripristina impostazioni",
     "errResetDone": "Impostazioni ripristinate.",
     "levelLabel": "Difficoltà",
-    "evalStrength": "Forza di valutazione"
+    "evalStrength": "Forza di valutazione",
+    "pvpJoining": "Connessione alla stanza",
+    "setupCleared": "Scacchiera svuotata — Annulla per ripristinare"
   },
   "ru": {
     "name": "Русский",
@@ -2012,7 +2032,9 @@ const messages = {
     "errReset": "Сбросить настройки",
     "errResetDone": "Настройки сброшены.",
     "levelLabel": "Сложность",
-    "evalStrength": "Глубина оценки"
+    "evalStrength": "Глубина оценки",
+    "pvpJoining": "Подключение к комнате",
+    "setupCleared": "Доска очищена — нажмите Отменить для возврата"
   },
   "tr": {
     "name": "Türkçe",
@@ -2195,7 +2217,9 @@ const messages = {
     "errReset": "Ayarları sıfırla",
     "errResetDone": "Ayarlar sıfırlandı.",
     "levelLabel": "Zorluk",
-    "evalStrength": "Değerlendirme gücü"
+    "evalStrength": "Değerlendirme gücü",
+    "pvpJoining": "Odaya katılınıyor",
+    "setupCleared": "Tahta temizlendi — geri almak için Geri Al"
   },
   "ar": {
     "name": "العربية",
@@ -2378,7 +2402,9 @@ const messages = {
     "errReset": "إعادة ضبط الإعدادات",
     "errResetDone": "تمت إعادة ضبط الإعدادات.",
     "levelLabel": "مستوى الصعوبة",
-    "evalStrength": "قوة التقييم"
+    "evalStrength": "قوة التقييم",
+    "pvpJoining": "جارٍ الانضمام إلى الغرفة",
+    "setupCleared": "تم مسح اللوحة — اضغط تراجع للاستعادة"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2561,7 +2587,9 @@ const messages = {
     "errReset": "सेटिंग्स रीसेट करें",
     "errResetDone": "सेटिंग्स रीसेट हो गईं।",
     "levelLabel": "कठिनाई",
-    "evalStrength": "मूल्यांकन शक्ति"
+    "evalStrength": "मूल्यांकन शक्ति",
+    "pvpJoining": "रूम से जुड़ रहे हैं",
+    "setupCleared": "बोर्ड साफ़ किया गया — वापस लाने के लिए पूर्ववत करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -2744,7 +2772,9 @@ const messages = {
     "errReset": "সেটিংস রিসেট",
     "errResetDone": "সেটিংস রিসেট হয়েছে।",
     "levelLabel": "কঠিনতা",
-    "evalStrength": "মূল্যায়ন শক্তি"
+    "evalStrength": "মূল্যায়ন শক্তি",
+    "pvpJoining": "রুমে যোগ দেওয়া হচ্ছে",
+    "setupCleared": "বোর্ড মুছে ফেলা হয়েছে — ফেরাতে পূর্বাবস্থায় ফেরান"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2927,7 +2957,9 @@ const messages = {
     "errReset": "Reset setelan",
     "errResetDone": "Setelan diatur ulang.",
     "levelLabel": "Tingkat kesulitan",
-    "evalStrength": "Kekuatan evaluasi"
+    "evalStrength": "Kekuatan evaluasi",
+    "pvpJoining": "Bergabung ke ruang",
+    "setupCleared": "Papan dibersihkan — ketuk Urungkan untuk memulihkan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3110,7 +3142,9 @@ const messages = {
     "errReset": "Đặt lại cài đặt",
     "errResetDone": "Đã đặt lại cài đặt.",
     "levelLabel": "Độ khó",
-    "evalStrength": "Cường độ đánh giá"
+    "evalStrength": "Cường độ đánh giá",
+    "pvpJoining": "Đang vào phòng",
+    "setupCleared": "Đã xóa bàn cờ — nhấn Hoàn tác để khôi phục"
   },
   "th": {
     "name": "ไทย",
@@ -3293,7 +3327,9 @@ const messages = {
     "errReset": "รีเซ็ตการตั้งค่า",
     "errResetDone": "รีเซ็ตการตั้งค่าแล้ว",
     "levelLabel": "ระดับความยาก",
-    "evalStrength": "ความแรงในการประเมิน"
+    "evalStrength": "ความแรงในการประเมิน",
+    "pvpJoining": "กำลังเข้าร่วมห้อง",
+    "setupCleared": "ล้างกระดานแล้ว — แตะเลิกทำเพื่อกู้คืน"
   }
 };
 

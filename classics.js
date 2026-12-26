@@ -23,7 +23,7 @@ const UltimateTTTClassics = (() => {
         zhCN: 'X 首手抢占全盘核心 B2-b2，将 O 锁在中宫交锋；双方围绕四角与中宫展开送子拉锯。'
       },
       fen: null,
-      moves: ['B2-b2', 'B2-a1', 'A1-b2', 'B2-c3', 'C3-b2', 'B2-a3', 'A3-b2', 'B2-c1', 'C1-b2', 'B2-b1', 'B1-b2', 'B2-b3', 'B3-b2', 'B2-a2', 'A2-b2', 'B2-c2']
+      moves: ['B2-b2', 'B2-a1', 'A1-b2', 'B2-c3', 'C3-b2', 'B2-a3', 'A3-b2', 'B2-c1', 'C1-b2', 'B2-b1', 'B1-b2']
     },
     {
       id: 'corner-control',
@@ -35,7 +35,7 @@ const UltimateTTTClassics = (() => {
         zhCN: 'X 避开中宫直拼，从角部小井切入并控制送子方向，逐步建立对角线大井威胁。'
       },
       fen: null,
-      moves: ['A1-b2', 'B2-a1', 'A1-c3', 'C3-a1', 'A1-a1', 'A1-b1', 'B1-a1', 'A1-c1', 'C1-c3', 'C3-b2', 'B2-c3', 'C3-c3']
+      moves: ['A1-b2', 'B2-a1', 'A1-c3', 'C3-a1', 'A1-a1', 'B2-b2', 'B2-c3', 'C3-c3']
     },
     {
       id: 'avoid-free-choice',
@@ -46,8 +46,8 @@ const UltimateTTTClassics = (() => {
         zhTW: '切忌盲目拿下無關小井！若落子格指向已結束小井，將直接奉送對手「全盤自由落子權」反殺。',
         zhCN: '切忌盲目拿下无关小井！若落子格指向已结束小井，将直接奉送对手「全盘自由落子权」反杀。'
       },
-      fen: 'XXX6/9/9/9/4O4/9/9/9/2O2O3 x C3',
-      moves: ['C3-b2', 'B2-a1', 'A1-c3'] // placeholder corrected below dynamically if needed
+      fen: 'XXX6/9/OOO6/9/1XX6/OOO6/9/9/2O2O3 x B2',
+      moves: ['B2-a1', 'C3-c3']
     },
     {
       id: 'double-macro-threat',
@@ -95,7 +95,7 @@ const UltimateTTTClassics = (() => {
         zhCN: 'O 在顶行听牌叫杀，X 被迫在 C1 落子，唯有精准封堵 C1-c1 才能化解危机并展开反击。'
       },
       fen: 'OOO6/OOO6/OO3X3/9/XXX6/9/9/9/X3X4 x C1',
-      moves: ['C1-c1', 'C1-b2', 'B2-a1']
+      moves: ['C1-c1', 'C1-b2', 'C3-c3']
     },
     {
       id: 'endgame-free-choice-finish',
